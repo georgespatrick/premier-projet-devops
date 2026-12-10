@@ -1,1 +1,1 @@
-FROMMM nginx:alpine
+FROM nginx:alpine
