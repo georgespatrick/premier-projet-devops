@@ -1,2 +1,1 @@
-FROM nginx:alpine
-EXPOSE 80
+FROMMM nginx:alpine
