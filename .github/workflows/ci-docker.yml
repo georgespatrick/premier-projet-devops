@@ -1,0 +1,19 @@
+name: Verification Docker CI
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  tester-construction-docker:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Telecharger le code du depot
+        uses: actions/checkout@v4
+
+      - name: Construire l'image Docker de test
+        run: docker build -t mon-app-test:latest .
+
+      - name: Validation reussie
+        run: echo "Felicitations ! L'image Docker se construit sans erreur."
