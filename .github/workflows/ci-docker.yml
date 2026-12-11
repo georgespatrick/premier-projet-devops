@@ -9,18 +9,15 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Recuperer le code
       - name: Telecharger le code
         uses: actions/checkout@v4
 
-      # 2. Se connecter a Docker Hub avec les secrets securises
       - name: Connexion a Docker Hub
         uses: docker/login-action@v3
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      # 3. Construire ET publier l'image sur Docker Hub (CI + CD)
       - name: Construire et envoyer l'image sur Docker Hub
         uses: docker/build-push-action@v5
         with:
